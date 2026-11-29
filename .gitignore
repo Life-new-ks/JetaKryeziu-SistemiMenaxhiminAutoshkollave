@@ -1,0 +1,2 @@
+# secrets & local config – never commit
+.env
