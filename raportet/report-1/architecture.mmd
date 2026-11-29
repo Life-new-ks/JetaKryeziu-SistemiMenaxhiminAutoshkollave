@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph Users["Users"]
+        V["Visitor"]
+        S["Student"]
+        I["Instructor"]
+        A["Administrator"]
+    end
+    subgraph FE["Frontend · Browser"]
+        H["Server-rendered pages<br/>HTML · CSS design system"]
+        J["Vanilla JavaScript<br/>fetch() → REST API"]
+    end
+    subgraph BE["Backend · PHP 8 (modular monolith)"]
+        FC["public/index.php<br/>Front controller"]
+        MW["Router + Middleware<br/>CSRF · auth · role · active"]
+        C["Controllers<br/>Web + API"]
+        SV["Services<br/>business rules"]
+        M["Models<br/>PDO prepared statements"]
+    end
+    DB[("MySQL / MariaDB<br/>InnoDB · FK · transactions")]
+    V & S & I & A -->|HTTPS| H
+    H --> J
+    H -->|"GET/POST forms"| FC
+    J -->|"JSON + X-CSRF-Token"| FC
+    FC --> MW --> C --> SV --> M --> DB
